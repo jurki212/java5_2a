@@ -32,7 +32,16 @@ public class Service {
     return ret;
   }
 
-  public Student findStudentByName(String name) {
+  public Student findStudentByName(String name) throws IOException {
+    if (name == null) {
+      return null;
+    }
+    Collection<Student> students = getStudents();
+    for (Student current : students) {
+      if (name.equalsIgnoreCase(current.GetName())) {
+        return current;
+      }
+    }
     return null;
   }
 }
